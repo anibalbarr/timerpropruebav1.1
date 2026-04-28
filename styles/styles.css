@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Luckiest+Guy&family=Bangers&display=swap');
+
+:root {
+    --bg-color: #0f172a;
+    --text-main: #f8fafc;
+    --accent: #38bdf8;
+    --danger: #ff0000;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --prep: #6366f1;
+}
+
+/* Fondos con degradado sutil según tema */
+body[data-theme="mk"] { --bg-color: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); --accent: #38bdf8; }
+body[data-theme="op"] { --bg-color: radial-gradient(circle at center, #2563eb 0%, #1e40af 100%); --accent: #fbce07; }
+body[data-theme="pk"] { --bg-color: radial-gradient(circle at center, #3b82f6 0%, #1d4ed8 100%); --accent: #ffcb05; }
+body[data-theme="db"] { --bg-color: radial-gradient(circle at center, #333333 0%, #1a1a1a 100%); --accent: #ff8a00; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg-color); 
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+#progress-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 12px;
+    background: rgba(255, 255, 255, 0.1); z-index: 2000;
+}
+
+#progress-bar {
+    width: 100%; height: 100%; background: var(--accent);
+    box-shadow: 0 0 15px var(--accent); transition: width 1s linear;
+}
+
+/* --- LOGOS LATERALES GIGANTES --- */
+.side-logo {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 20vw; 
+    max-height: 350px;
+    filter: drop-shadow(0 0 25px rgba(0,0,0,0.8));
+    z-index: 0; 
+    transition: all 0.5s ease;
+    pointer-events: none; /* <-- EL RATÓN LOS ATRAVIESA PARA NO BLOQUEAR CLICS */
+}
+.left-logo { left: 40px; }
+.right-logo { right: 40px; }
+
+/* Contenedor central */
+.container { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center; 
+    width: 90vw; 
+    max-width: 1000px;
+    z-index: 10;
+    position: relative;
+}
+
+/* --- ESTILO RENOVADO PARA LOS MENÚS DESPLEGABLES --- */
+.time-config label {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-right: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+select {
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.7); /* Fondo oscuro con transparencia */
+    color: white;
+    border: 2px solid var(--accent);
+    cursor: pointer;
+    position: relative;
+    z-index: 100; /* <-- ASEGURA QUE ESTÉN POR ENCIMA DE TODO */
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+select:hover, select:focus {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: white;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+#round-display { font-size: 3rem; color: var(--accent); margin: 0; text-transform: uppercase; font-family: 'Orbitron', sans-serif;}
+
+.timer-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#timer-display {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16rem; 
+    font-weight: bold; 
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3), 0 0 40px var(--accent);
+    letter-spacing: -5px;
+    line-height: 1;
+    pointer-events: none; /* <-- LA MAGIA: EL RATÓN ATRAVIESA LA CAJA INVISIBLE DEL RELOJ */
+}
+
+/* Alertas Semáforo */
+#timer-display.timer-alerta {
+    color: var(--danger) !important;
+    text-shadow: 0 0 40px var(--danger) !important;
+    animation: saltarAlerta 0.5s ease-in-out infinite;
+}
+#timer-display.timer-warning {
+    color: var(--warning) !important;
+    text-shadow: 0 0 20px var(--warning) !important;
+}
+
+@keyframes saltarAlerta {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 20px var(--danger); }
+    50% { transform: scale(1.05); text-shadow: 0 0 60px var(--danger), 0 0 100px var(--danger); }
+}
+
+.controls { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 50;}
+
+button { 
+    padding: 12px 24px; 
+    font-weight: bold; 
+    font-size: 1rem;
+    border-radius: 8px; 
+    border: 1px solid rgba(255,255,255,0.1); 
+    cursor: pointer; 
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+button:hover:not(:disabled) { 
+    filter: brightness(1.2); 
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+button:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.main-btn { background: var(--success); color: white; }
+.danger-btn { background: var(--danger); color: white; }
+.warning-btn { background: var(--warning); color: white; }
+.secondary-btn { background: var(--accent); color: black; }
+.prep-btn { background: var(--prep); color: white; }
+
+/* Ticker Inferior */
+.ticker-wrapper { 
+    position: fixed; bottom: 0; width: 100%; background: black; 
+    padding: 8px 0; overflow: hidden; border-top: 2px solid var(--accent); 
+    z-index: 50;
+}
+.ticker-content { display: flex; animation: ticker-move 30s linear infinite; }
+.ticker-content span { white-space: nowrap; padding-right: 50px; font-size: 1.1rem; font-weight: bold; color: white;}
+@keyframes ticker-move { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+.fs-fixed { position: fixed; top: 20px; right: 20px; opacity: 0.3; background: rgba(0,0,0,0.5); color: white; border: 1px solid white; z-index: 100;}
+.fs-fixed:hover { opacity: 1; }
+
+/* Inputs sin burbuja pero bien formateados */
+.ticker-admin { display: flex; gap: 10px; align-items: center; width: 80%; justify-content: center; position: relative; z-index: 50;}
+#ticker-input, #qr-input { 
+    padding: 10px; 
+    border-radius: 8px; 
+    border: 1px solid rgba(255,255,255,0.2); 
+    width: 350px; 
+    background: rgba(0,0,0,0.5); 
+    color: white; 
+}
+#ticker-input:focus, #qr-input:focus { outline: 2px solid var(--accent); }
+
+.real-time-clock {
+    position: fixed; top: 20px; left: 20px; font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.3); font-family: 'Orbitron', sans-serif;
+    z-index: 100;
+}
+
+#final-msg {
+    display: none; font-size: 8rem; margin: 20px 0; min-height: 12rem;
+    align-items: center; justify-content: center; width: 100%; z-index: 10; text-align: center;
+}
+.show-final { display: flex !important; animation: impact-in 0.6s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+@keyframes impact-in { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+body[data-theme="mk"] #final-msg { font-family: 'Creepster', cursive; color: #ff0000; text-shadow: 5px 5px 0px #000, 0 0 30px #ff0000; }
+body[data-theme="op"] #final-msg { font-family: 'Luckiest Guy', cursive; color: #fbce07; -webkit-text-stroke: 4px #000; text-shadow: 8px 8px 0px #c8102e; }
+body[data-theme="pk"] #final-msg { font-family: 'Luckiest Guy', cursive; color: #ffcb05; -webkit-text-stroke: 5px #2a75bb; text-shadow: 8px 8px 0px #3c5aa6; }
+body[data-theme="db"] #final-msg { font-family: 'Bangers', cursive; color: #ff8a00; -webkit-text-stroke: 2px #000; text-shadow: 4px 4px 0px #ff0000, 8px 8px 0px #000, 0 0 40px #ffea00; }
+
+.qr-container { position: fixed; bottom: 60px; right: 20px; background: rgba(0, 0, 0, 0.9); padding: 15px; border-radius: 12px; border: 2px solid var(--accent); text-align: center; z-index: 100; }
+.qr-container.hidden { display: none; }
+.qr-title { font-size: 1rem; font-weight: bold; margin-bottom: 10px; color: var(--accent); text-transform: uppercase; }
+#qr-code-box { background: white; padding: 10px; display: inline-block; border-radius: 8px; }
+#qr-code-box img { border: 3px solid white; }
+
+/* RESPONSIVO Y AJUSTE DE LOGOS PARA PANTALLAS PEQUEÑAS */
+@media (max-width: 1200px) {
+    .side-logo { max-width: 15vw; }
+    .left-logo { left: 20px; }
+    .right-logo { right: 20px; }
+}
+
+@media (max-width: 900px) {
+    #timer-display { font-size: 10rem; letter-spacing: -2px; }
+    #round-display { font-size: 2rem; }
+    
+    .side-logo { 
+        top: 30px; 
+        transform: none; 
+        max-width: 100px; 
+    }
+    .left-logo { left: 10px; }
+    .right-logo { right: 10px; }
+    
+    button { padding: 10px 15px; font-size: 0.8rem; }
+    #ticker-input, #qr-input { width: 200px; }
+}
